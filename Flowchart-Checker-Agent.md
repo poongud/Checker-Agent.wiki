@@ -1,3 +1,4 @@
+```mermaid
 flowchart TD
 
     %% 1. Initiation (Asynchronous)
@@ -8,7 +9,7 @@ flowchart TD
 
     %% 2. LangGraph Execution (Internal Process)
     subgraph LangGraph Orchestrator Async
-        direction TB
+        direction TB``
         E[pre_validation_node Step 1] --> F[business_rules_node Step 2];
         F --> G[diff_node Step 3];
         G --> H[risk_node Step 4];
@@ -36,3 +37,4 @@ flowchart TD
     style K fill:#F9E4A9,stroke:#8A6D3B,stroke-width:2px;
     style Z1 fill:#EBEBEB,stroke:#999999,stroke-width:1px;
     style R fill:#D4EDDA,stroke:#3C763D,stroke-width:2px;
+```
