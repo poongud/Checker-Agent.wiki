@@ -1,3 +1,4 @@
+
 ```mermaid
 flowchart TD
 
@@ -9,9 +10,15 @@ flowchart TD
 
     %% 2. LangGraph Orchestrator (Internal Process)
     subgraph LangGraph Orchestrator
+        direction TB
         E[pre_validation_node Step 1] --> F[business_rules_node Step 2];
-        F --> G[diff_node Step 3];
+        
+        %% Conditional Edge (Router)
+        F --> JRT{diff_router};
+        JRT --> |old_payload present| G[diff_node Step 3];
+        JRT --> |old_payload missing| H;
         G --> H[risk_node Step 4];
+        
         H --> I[ai_reasoning_node Step 5];
         I --> J{decision_node - Final Logic};
         
@@ -20,11 +27,12 @@ flowchart TD
         J --> |REJECTED| J_R[Status: REJECTED];
         J --> |NEEDS_CHANGES / PENDING_HUMAN_APPROVAL| J_C[Status: NEEDS_CHANGES];
 
-        J_A --> K;
-        J_R --> K;
-        J_C --> K;
+        J_A --> K_V;
+        J_R --> K_V;
+        J_C --> K_V;
         
-        K[persist_node - DB Write & Notify];
+        %% New Validation Node
+        K_V[post_decision_validation_node] --> K[persist_node - DB Write & Notify];
     end
 
     D --> E;
@@ -42,9 +50,12 @@ flowchart TD
     %% Styling
     style A fill:#D4EDDA,stroke:#3C763D,stroke-width:2px;
     style D fill:#D9EDF7,stroke:#31708F,stroke-width:2px;
+    style K_V fill:#FFF3CD,stroke:#8A6D3B,stroke-width:2px;
     style K fill:#F9E4A9,stroke:#8A6D3B,stroke-width:2px;
     style R fill:#D4EDDA,stroke:#3C763D,stroke-width:2px;
+    style JRT fill:#E5F5FF,stroke:#31708F,stroke-width:2px;
     style J_A fill:#CCFFCC,stroke:#006600,stroke-width:1px;
     style J_R fill:#FFCCCC,stroke:#CC0000,stroke-width:1px;
     style J_C fill:#FFFFCC,stroke:#999900,stroke-width:1px;
+    
 ```
